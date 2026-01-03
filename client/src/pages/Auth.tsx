@@ -24,7 +24,6 @@ export default function AuthPage() {
   const { toast } = useToast();
 
   if (user) {
-    setLocation("/");
     return null;
   }
 

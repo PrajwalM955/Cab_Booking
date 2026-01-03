@@ -3,7 +3,7 @@ import { useRides, useCreateRide } from "@/hooks/use-rides";
 import { useUser } from "@/hooks/use-auth";
 import MapComponent from "@/components/MapComponent";
 import { RideCard } from "@/components/RideCard";
-import { Car, Truck, Ambulance, Loader2, ArrowRight } from "lucide-react";
+import { Car, Truck, Ambulance, Loader2, ArrowRight, MapPin } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { z } from "zod";
 
@@ -84,6 +84,10 @@ export default function Dashboard() {
         <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
+  }
+
+  if (!user) {
+    return null;
   }
 
   // Active rides for the current user
