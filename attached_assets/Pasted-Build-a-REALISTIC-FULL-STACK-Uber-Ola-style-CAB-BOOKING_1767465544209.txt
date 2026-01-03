@@ -1,0 +1,201 @@
+Build a REALISTIC, FULL-STACK Uber / Ola–style CAB BOOKING SIMULATION web application.
+
+This application is NOT a prototype UI only. It must function logically
+like a real ride-hailing system, using a backend for state, persistence,
+and coordination, while still allowing simulation where real-world services
+(GPS, payments) are not available.
+
+--------------------------------------------------
+TECH STACK (USE EXACTLY THIS)
+--------------------------------------------------
+Frontend:
+- React (Vite)
+- JavaScript
+- Tailwind CSS
+- Leaflet + OpenStreetMap
+- Axios for API calls
+
+Backend:
+- Node.js
+- Express.js
+- SQLite (file-based database)
+- REST APIs (no GraphQL)
+- In-memory timers for ride simulation
+
+General:
+- One repository
+- Separate frontend and backend folders
+- Backend runs on a different port (e.g., 5000)
+- Frontend runs on 5173 or similar
+
+--------------------------------------------------
+WHY BACKEND IS REQUIRED
+--------------------------------------------------
+The backend must be used to:
+- Store users, drivers, rides, and ride states
+- Allow multiple concurrent rides under one user
+- Maintain ride lifecycle independent of browser refresh
+- Coordinate vehicle movement simulation
+- Prevent fake login behavior
+- Simulate realistic system behavior
+
+--------------------------------------------------
+DATABASE DESIGN (REQUIRED)
+--------------------------------------------------
+Use SQLite with these tables:
+
+USERS
+- id
+- email
+- password (plain text is acceptable for simulation)
+- role (user / driver / admin)
+
+DRIVERS
+- id
+- name
+- vehicle_type (auto, cab, ambulance, truck)
+- status (available, busy)
+- current_lat
+- current_lng
+
+RIDES
+- id
+- user_id
+- driver_id
+- pickup_lat
+- pickup_lng
+- drop_lat
+- drop_lng
+- vehicle_type
+- status
+- return_trip (boolean)
+- created_at
+
+--------------------------------------------------
+AUTHENTICATION (SIMPLE BUT REAL)
+--------------------------------------------------
+- Login must REQUIRE correct email + password
+- Credentials must be validated against USERS table
+- Invalid credentials must show error
+- Session can be managed using:
+  - simple session token
+  - or in-memory session store
+(No JWT required)
+
+--------------------------------------------------
+USER FEATURES
+--------------------------------------------------
+- Login with email and password
+- Dashboard with:
+  - Full-screen map centered on Bengaluru
+  - Left booking panel
+- User can:
+  - Select pickup by map click
+  - Select drop by map click
+  - Choose vehicle type
+  - Enable return trip
+- User can book UP TO THREE RIDES SIMULTANEOUSLY
+- Same vehicle type can be booked multiple times
+  (represents different drivers of same vehicle type)
+- Each ride must be independent:
+  - Separate driver
+  - Separate lifecycle
+  - Separate movement
+
+--------------------------------------------------
+RIDE LIFECYCLE (MUST BE IMPLEMENTED PROPERLY)
+--------------------------------------------------
+Each ride must move through these backend-controlled states:
+
+1. pending
+2. driver_assigned
+3. driver_arriving
+4. ride_started
+5. en_route
+6. near_destination
+7. completed
+8. return_trip (if enabled)
+
+State transitions must be driven by backend timers,
+not frontend guesses.
+
+--------------------------------------------------
+LIVE VEHICLE TRACKING (REALISTIC SIMULATION)
+--------------------------------------------------
+- Backend generates route points:
+  - driver → pickup
+  - pickup → drop
+  - drop → pickup (if return trip)
+- Backend updates vehicle position every N seconds
+- Frontend polls or subscribes to ride updates
+- Map shows:
+  - moving vehicle markers
+  - colored routes per ride
+- Multiple rides must animate simultaneously
+
+--------------------------------------------------
+VEHICLE SPEED DIFFERENCES
+--------------------------------------------------
+Movement interval per vehicle type:
+- Auto: medium
+- Cab: faster
+- Ambulance: fastest
+- Truck: slowest
+
+Speed difference must be visually noticeable.
+
+--------------------------------------------------
+DRIVER FEATURES (SIMULATED BUT BACKEND-CONTROLLED)
+--------------------------------------------------
+- Drivers exist in database
+- Driver is auto-assigned when ride is created
+- Driver status updates:
+  - available → busy → available
+- Driver dashboard:
+  - View assigned ride
+  - Start ride
+  - Complete ride
+
+--------------------------------------------------
+ADMIN FEATURES
+--------------------------------------------------
+- Admin dashboard:
+  - Total rides
+  - Active rides
+  - Drivers available
+- Live map view showing all active vehicles
+
+--------------------------------------------------
+UI / UX REQUIREMENTS
+--------------------------------------------------
+- Light theme only
+- Clean, modern, production-style UI
+- Tailwind CSS utilities
+- Ride cards with:
+  - Vehicle icon
+  - Status badge
+  - Progress indication
+- Smooth map animations
+- Clear separation of multiple rides
+
+--------------------------------------------------
+SIMULATION RULES
+--------------------------------------------------
+- GPS is simulated
+- Payments are excluded
+- Data persistence is required (SQLite)
+- System must survive page refresh
+- Focus on correctness and realism, not shortcuts
+
+--------------------------------------------------
+DELIVERABLE
+--------------------------------------------------
+A WORKING full-stack cab booking simulation where:
+- Login actually validates credentials
+- Multiple rides can run in parallel
+- Vehicle tracking is backend-driven
+- Ride lifecycle is visible and correct
+- UI clearly reflects system state
+
+The system should behave like a simplified but logically correct
+ride-hailing platform.
